@@ -56,7 +56,7 @@ public class EmployeeApiClient {
                 return true;
             }
         } catch (RuntimeException ex) {
-            log.debug("Body-based DELETE failed", name);
+            log.debug("DELETE failed for {}", name);
         }
         log.warn("Delete by name via body failed or returned false for {}", name);
         return false;
