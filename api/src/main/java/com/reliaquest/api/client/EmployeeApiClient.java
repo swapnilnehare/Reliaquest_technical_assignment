@@ -28,15 +28,10 @@ public class EmployeeApiClient {
 
     public Optional<RemoteEmployee> getEmployeeById(String id) {
         log.debug("Requesting employee by id {}", id);
-        try {
             ServerResponse<RemoteEmployee> response = mockEmployeeClient.getEmployee(id);
             Optional<RemoteEmployee> result = Optional.ofNullable(response.getData());
             log.debug("lookup id={} found={}", id, result.isPresent());
             return result;
-        } catch (NotFoundException notFound) {
-            log.debug("lookup id={} not_found", id);
-            return Optional.empty();
-        }
     }
 
     public Optional<RemoteEmployee> createEmployee(CreateEmployeeRequest input) {
@@ -49,14 +44,10 @@ public class EmployeeApiClient {
 
     public boolean deleteEmployeeByName(String name) {
         log.debug("Deleting employee by name via body {}", name);
-        try {
-            ServerResponse<Boolean> response = mockEmployeeClient.deleteEmployee(new DeleteEmployeeRequest(name));
-            if (Boolean.TRUE.equals(response.getData())) {
-                log.debug("delete_by_name body ok name='{}'", name);
-                return true;
-            }
-        } catch (RuntimeException ex) {
-            log.debug("DELETE failed for {}", name);
+        ServerResponse<Boolean> response = mockEmployeeClient.deleteEmployee(new DeleteEmployeeRequest(name));
+        if (Boolean.TRUE.equals(response.getData())) {
+            log.debug("delete_by_name body ok name='{}'", name);
+            return true;
         }
         log.warn("Delete by name via body failed or returned false for {}", name);
         return false;
